@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diorama — Le repas</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(circle at 50% 30%, #2a2320 0%, #14100e 70%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #efe6dc; overflow: hidden;
+  }
+  #scene { position: fixed; inset: 0; }
+  canvas { display: block; }
+  header {
+    position: fixed; top: 0; left: 0; right: 0; padding: 28px 32px;
+    pointer-events: none;
+  }
+  h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.75rem); font-weight: 600; letter-spacing: -0.01em; }
+  p.sub { margin: 6px 0 0; font-size: .85rem; opacity: .55; letter-spacing: .04em; text-transform: uppercase; }
+  footer {
+    position: fixed; bottom: 0; left: 0; right: 0; padding: 20px 32px;
+    font-size: .8rem; opacity: .5; pointer-events: none;
+  }
+  #loader {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    background: #14100e; font-size: .9rem; letter-spacing: .08em;
+    text-transform: uppercase; opacity: .8; transition: opacity .6s ease;
+  }
+  #loader.done { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<header>
+  <h1>Le repas</h1>
+  <p class="sub">Diorama low-poly · assets CC0</p>
+</header>
+<footer>Glisser pour tourner · molette pour zoomer</footer>
+<div id="loader">Chargement…</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
